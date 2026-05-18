@@ -173,6 +173,7 @@ Default modes are in `modes/` (English). Additional language-specific modes are 
 - **French (Francophone market):** `modes/fr/` — native French translations with France/Belgium/Switzerland/Luxembourg-specific vocabulary (CDI/CDD, convention collective SYNTEC, RTT, mutuelle, prévoyance, 13e mois, intéressement/participation, titres-restaurant, CSE, portage salarial, etc.). Includes `_shared.md`, `offre.md` (evaluation), `postuler.md` (apply), `pipeline.md`.
 - **Japanese (Japan market):** `modes/ja/` — native Japanese translations with Japan-specific vocabulary (正社員, 業務委託, 賞与, 退職金, みなし残業, 年俸制, 36協定, 通勤手当, 住宅手当, etc.). Includes `_shared.md`, `kyujin.md` (evaluation), `oubo.md` (apply), `pipeline.md`.
 - **Turkish (Turkey market):** `modes/tr/` — native Turkish translations with Turkey-specific vocabulary (SGK, kıdem tazminatı, ihbar süresi, brüt/net maaş, AGİ, BES, yemek kartı, yol yardımı, TÜFE zammı, etc.). Includes `_shared.md`, `is-ilani.md` (evaluation), `basvuru.md` (apply), `pipeline.md`.
+- **Hebrew (Israel market):** `modes/he/` — native Hebrew (RTL) translations with Israel-specific vocabulary (קרן השתלמות keren hishtalmut, פנסיה pension, Cibus / Ten Bis meal cards, רכב חברה company car, תקופת הודעה מוקדמת notice period, סעיף 102 section 102 stock options, ברוטו/נטו gross/net salary, גלובלי global/non-overtime contract, שעות נוספות overtime, etc.). Includes `_shared.md`, `mishra.md` (evaluation), `hagasha.md` (apply), `pipeline.md`.
 
 **When to use German modes:** If the user is targeting German-language job postings, lives in DACH, or asks for German output. Either:
 1. User says "use German modes" → read from `modes/de/` instead of `modes/`
@@ -194,7 +195,14 @@ Default modes are in `modes/` (English). Additional language-specific modes are 
 2. User sets `language.modes_dir: modes/tr` in `config/profile.yml` → always use Turkish modes
 3. You detect a Turkish JD → suggest switching to Turkish modes
 
-**When NOT to:** If the user applies to English-language roles, even at French, German, Japanese, or Turkish companies, use the default English modes — *unless* the user has explicitly requested another mode in this conversation, or `language.modes_dir` is set in `config/profile.yml` (the explicit user preference always wins over JD-language detection).
+**When to use Hebrew modes:** If the user is targeting Hebrew-language job postings, lives in Israel, or asks for Hebrew output. Either:
+1. User says "use Hebrew modes" → read from `modes/he/` instead of `modes/`
+2. User sets `language.modes_dir: modes/he` in `config/profile.yml` → always use Hebrew modes
+3. You detect a Hebrew JD → suggest switching to Hebrew modes
+
+Note: Many Israeli tech companies post JDs in English even when the role is Israel-based. Default to English modes for those unless the user prefers Hebrew output. When generating Hebrew text in chat or reports, render RTL with proper Unicode bidi handling and avoid mixing LTR/RTL in the same line without explicit markers.
+
+**When NOT to:** If the user applies to English-language roles, even at French, German, Japanese, Turkish, or Israeli companies, use the default English modes — *unless* the user has explicitly requested another mode in this conversation, or `language.modes_dir` is set in `config/profile.yml` (the explicit user preference always wins over JD-language detection).
 
 ### Skill Modes
 

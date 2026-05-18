@@ -1,7 +1,8 @@
 {
   "name": "career-ops",
   "metadata": {
-    "description": "AI job search command center — evaluate offers, generate CVs, scan portals, track applications"
+    "description": "AI job search command center — evaluate offers, generate CVs, scan portals, track applications",
+    "homepage": "https://career-ops.bizup.dev"
   },
   "owner": {
     "name": "santifer",

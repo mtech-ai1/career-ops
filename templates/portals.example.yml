@@ -81,6 +81,15 @@ title_filter:
     - "KI Trainer"
     - "Dozent"
     - "Weiterbildung"
+    # -- Hebrew AI/ML keywords (Israel market) --
+    - "בינה מלאכותית"
+    - "למידת מכונה"
+    - "מהנדס AI"
+    - "מהנדס LLM"
+    - "מודלים גנרטיביים"
+    - "סוכנים אוטונומיים"
+    - "AI Engineer Israel"
+    - "ML Engineer Israel"
     # -- Engineering roles --
     - "Platform Engineer"
     - "Solutions Architect"
@@ -337,6 +346,65 @@ search_queries:
 
   - name: LinkedIn — Turkey Tech Roles
     query: 'site:linkedin.com/jobs "Software Engineer" OR "Backend Engineer" OR "Frontend Engineer" Turkey OR Türkiye OR Ankara OR Istanbul'
+    enabled: false
+
+  # -- Israel / ישראל job portals --
+  # WebSearch queries for Israeli job boards. Most do not expose public
+  # ATS APIs, so scan.mjs treats them via WebSearch fallback. Many
+  # Israeli tech companies post in English on Comeet, Greenhouse, or
+  # Lever — those are covered by the global queries above.
+  # [CUSTOMIZE] Replace keywords with your target roles in Hebrew/English.
+
+  - name: AllJobs — High-Tech (כל הג'ובס)
+    query: 'site:alljobs.co.il "AI" OR "Machine Learning" OR "Backend" OR "Frontend" OR "Full Stack" OR "מהנדס" Tel Aviv OR Herzliya OR remote'
+    enabled: false
+
+  - name: Drushim — Hi-Tech (דרושים)
+    query: 'site:drushim.co.il "AI Engineer" OR "ML Engineer" OR "Backend" OR "Frontend" OR "מפתח/ת"'
+    enabled: false
+
+  - name: JobMaster — Tech roles (ג'וב מאסטר)
+    query: 'site:jobmaster.co.il "Software Engineer" OR "Developer" OR "מפתח" OR "מהנדס"'
+    enabled: false
+
+  - name: JobInfo — Tech roles (ג'וב אינפו)
+    query: 'site:jobinfo.co.il "AI" OR "Software Engineer" OR "Backend" OR "Frontend" OR "DevOps"'
+    enabled: false
+
+  - name: SQLink — Hi-Tech
+    query: 'site:sqlink.com "AI Engineer" OR "ML Engineer" OR "Software Engineer" OR "Backend" OR "Solutions Architect"'
+    enabled: false
+
+  - name: Geektime Jobs — Israeli startups
+    query: 'site:jobs.geektime.com OR site:geektime.com/jobs "AI" OR "LLM" OR "ML" OR "Backend" OR "Founding Engineer"'
+    enabled: false
+
+  - name: TheMarker Career — Hi-Tech
+    query: 'site:themarker.com/career "AI Engineer" OR "ML Engineer" OR "Software Engineer" Tel Aviv OR Herzliya'
+    enabled: false
+
+  - name: AmnonJobs — Israeli tech
+    query: 'site:amnonjobs.com OR site:amnonjobs.co.il "AI" OR "Software Engineer" OR "Senior"'
+    enabled: false
+
+  - name: Ethosia — Senior Hi-Tech
+    query: 'site:ethosia.com "AI Engineer" OR "ML Engineer" OR "Senior" OR "Staff" OR "Principal" OR "Lead"'
+    enabled: false
+
+  - name: NisLab / Nisha — Tech recruiting
+    query: '"nisha jobs" OR "nislab" "AI" OR "Software" OR "Engineer" Israel'
+    enabled: false
+
+  - name: LinkedIn — Israel Tech Roles
+    query: 'site:linkedin.com/jobs "AI Engineer" OR "ML Engineer" OR "Software Engineer" OR "Solutions Architect" Israel OR "Tel Aviv" OR Herzliya OR "Ramat Gan"'
+    enabled: false
+
+  - name: Comeet — Israeli startups (ATS)
+    query: 'site:comeet.com OR site:comeet.co "AI Engineer" OR "ML Engineer" OR "Backend" OR "Solutions Architect" OR "Founding Engineer"'
+    enabled: false
+
+  - name: Workable — Israel tech
+    query: 'site:apply.workable.com "AI" OR "ML" OR "Software Engineer" Israel OR "Tel Aviv" OR Herzliya'
     enabled: false
 
 # -- Tracked companies --
@@ -1146,4 +1214,344 @@ tracked_companies:
     scan_method: websearch
     scan_query: '"n11" careers "Software Engineer" OR "Backend" OR "Frontend" OR "Yazılım"'
     notes: "Istanbul. E-commerce marketplace (Doğuş Group)."
+    enabled: false
+
+  # ============================================================
+  # Israel / ישראל — High-Tech companies
+  # ============================================================
+  # Most large Israeli tech companies expose Greenhouse, Lever, Ashby,
+  # or Comeet boards in English, so scan.mjs can hit them directly.
+  # Comeet is the dominant local ATS — set `provider: comeet` only if
+  # you add a comeet provider in providers/; otherwise fallback to
+  # websearch.
+  #
+  # Key Israel market notes:
+  #   - Salaries quoted as GROSS monthly NIS (₪). Multiply ×13 for
+  #     annual if "13th salary" or convert ×12 otherwise. Many startups
+  #     quote annual USD instead.
+  #   - Common benefits: keren hishtalmut (קרן השתלמות, tax-advantaged
+  #     6-yr savings, 7.5% employer + 2.5% employee on capped base),
+  #     pension (פנסיה, ~6.5% employer + 6% employee), Sibus / Cibus /
+  #     Ten Bis meal cards, רכב (company car) for senior roles,
+  #     שעות גמישות (flex hours), שישי קצר.
+  #   - Notice period (תקופת הודעה מוקדמת): up to 30 days for
+  #     veteran employees by law; senior contracts often 60-90 days.
+  #   - Stock: RSUs at public co's, ISOs/NSOs at startups (section 102
+  #     capital gains track is the common Israeli path).
+  #   - Use modes/he/ for Hebrew-language evaluations and applications.
+  # ============================================================
+
+  - name: Wix
+    careers_url: https://www.wix.com/jobs/all-jobs
+    scan_method: websearch
+    scan_query: '"wix" careers "AI Engineer" OR "ML Engineer" OR "Backend" OR "Frontend" OR "Solutions"'
+    notes: "Tel Aviv HQ. Website builder, public co (NASDAQ: WIX). Large R&D org, multiple AI initiatives."
+    enabled: false
+
+  - name: Monday.com
+    careers_url: https://monday.com/careers
+    scan_method: websearch
+    scan_query: '"monday.com" careers "AI Engineer" OR "Backend" OR "Solutions Architect" OR "Founding"'
+    notes: "Tel Aviv. Work OS platform, public (NASDAQ: MNDY). Strong eng brand, AI features expanding."
+    enabled: false
+
+  - name: Lightricks
+    careers_url: https://www.lightricks.com/careers
+    scan_method: websearch
+    scan_query: '"lightricks" careers "AI Engineer" OR "ML Engineer" OR "Computer Vision" OR "Generative"'
+    notes: "Jerusalem. Generative AI for creators (Facetune, Videoleap, LTX Studio). Heavy GenAI/diffusion focus."
+    enabled: false
+
+  - name: AI21 Labs
+    careers_url: https://www.ai21.com/careers
+    scan_method: websearch
+    scan_query: '"AI21" OR "ai21labs" careers "LLM" OR "ML" OR "Research" OR "Solutions"'
+    notes: "Tel Aviv. Foundation model lab (Jurassic / Jamba). Hot if you want LLM/foundation model work."
+    enabled: false
+
+  - name: Run:ai (NVIDIA)
+    careers_url: https://www.run.ai/careers
+    scan_method: websearch
+    scan_query: '"run:ai" OR "runai" careers "ML" OR "Kubernetes" OR "Platform" OR "Solutions Architect"'
+    notes: "Tel Aviv. GPU/ML orchestration. Acquired by NVIDIA (2024). Strong ML platform brand."
+    enabled: false
+
+  - name: Snyk
+    careers_url: https://snyk.io/careers
+    scan_method: greenhouse_api
+    api: snyk
+    notes: "Tel Aviv + global. DevSecOps unicorn. Greenhouse-based, scannable directly."
+    enabled: false
+
+  - name: JFrog
+    careers_url: https://jfrog.com/about-jfrog/careers
+    scan_method: greenhouse_api
+    api: jfrog
+    notes: "Netanya. DevOps / artifact mgmt, public (NASDAQ: FROG). Greenhouse-based."
+    enabled: false
+
+  - name: Lemonade
+    careers_url: https://www.lemonade.com/careers
+    scan_method: greenhouse_api
+    api: lemonadeinsurance
+    notes: "Tel Aviv + NYC. Insurtech, public (NYSE: LMND). AI/ML-heavy, Greenhouse-based."
+    enabled: false
+
+  - name: Riskified
+    careers_url: https://www.riskified.com/careers
+    scan_method: greenhouse_api
+    api: riskified
+    notes: "Tel Aviv. Fraud prevention / chargeback ML, public (NYSE: RSKD). Greenhouse-based."
+    enabled: false
+
+  - name: Gong
+    careers_url: https://www.gong.io/careers
+    scan_method: greenhouse_api
+    api: gong
+    notes: "Tel Aviv + SF. Revenue intelligence (ASR + LLM). Greenhouse-based, AI-heavy roadmap."
+    enabled: false
+
+  - name: WalkMe (SAP)
+    careers_url: https://www.walkme.com/careers
+    scan_method: greenhouse_api
+    api: walkme
+    notes: "Tel Aviv. Digital adoption platform, acquired by SAP (2024). Greenhouse-based."
+    enabled: false
+
+  - name: Forter
+    careers_url: https://www.forter.com/careers
+    scan_method: greenhouse_api
+    api: forter
+    notes: "Tel Aviv + NYC. E-commerce fraud / trust ML. Greenhouse-based."
+    enabled: false
+
+  - name: AppsFlyer
+    careers_url: https://www.appsflyer.com/careers
+    scan_method: websearch
+    scan_query: '"appsflyer" careers "AI Engineer" OR "ML Engineer" OR "Backend" OR "Solutions Architect"'
+    notes: "Herzliya. Mobile measurement / attribution. Massive data scale, growing AI/ML org."
+    enabled: false
+
+  - name: eToro
+    careers_url: https://www.etoro.com/about/careers
+    scan_method: greenhouse_api
+    api: etoro
+    notes: "Bnei Brak. Social investing / fintech. Greenhouse-based."
+    enabled: false
+
+  - name: Fiverr
+    careers_url: https://www.fiverr.com/careers
+    scan_method: greenhouse_api
+    api: fiverr
+    notes: "Tel Aviv. Freelance marketplace, public (NYSE: FVRR). Greenhouse-based, AI features in roadmap."
+    enabled: false
+
+  - name: Outbrain
+    careers_url: https://www.outbrain.com/careers
+    scan_method: greenhouse_api
+    api: outbrain
+    notes: "Netanya. Content recommendation / ad tech, public (NASDAQ: OB). Greenhouse-based."
+    enabled: false
+
+  - name: Taboola
+    careers_url: https://www.taboola.com/careers
+    scan_method: greenhouse_api
+    api: taboola
+    notes: "Tel Aviv. Content discovery / ad tech, public (NASDAQ: TBLA). Greenhouse-based, large ML org."
+    enabled: false
+
+  - name: Lusha
+    careers_url: https://www.lusha.com/careers
+    scan_method: greenhouse_api
+    api: lusha
+    notes: "Tel Aviv. B2B contact data / sales intelligence. Greenhouse-based."
+    enabled: false
+
+  - name: Pagaya
+    careers_url: https://pagaya.com/careers
+    scan_method: greenhouse_api
+    api: pagaya
+    notes: "Tel Aviv + NYC. AI-driven consumer finance, public (NASDAQ: PGY). Greenhouse-based."
+    enabled: false
+
+  - name: SimilarWeb
+    careers_url: https://www.similarweb.com/corp/careers
+    scan_method: greenhouse_api
+    api: similarweb
+    notes: "Tel Aviv + Givatayim. Digital intelligence / web analytics, public (NYSE: SMWB). Greenhouse-based."
+    enabled: false
+
+  - name: Verbit
+    careers_url: https://verbit.ai/careers
+    scan_method: greenhouse_api
+    api: verbit
+    notes: "Tel Aviv + NYC. ASR / transcription AI. Greenhouse-based."
+    enabled: false
+
+  - name: Tabnine
+    careers_url: https://www.tabnine.com/careers
+    scan_method: websearch
+    scan_query: '"tabnine" careers "AI Engineer" OR "ML Engineer" OR "Backend" OR "Founding"'
+    notes: "Tel Aviv. AI code completion (Copilot competitor). Strong LLM/eng brand."
+    enabled: false
+
+  - name: D-ID
+    careers_url: https://www.d-id.com/careers
+    scan_method: websearch
+    scan_query: '"d-id" OR "deepid" careers "AI Engineer" OR "ML Engineer" OR "Computer Vision" OR "Generative"'
+    notes: "Tel Aviv. Generative video / digital humans. GenAI-heavy."
+    enabled: false
+
+  - name: Pinecone
+    careers_url: https://www.pinecone.io/careers
+    scan_method: greenhouse_api
+    api: pinecone
+    notes: "Tel Aviv + NYC. Vector DB for AI / RAG. Greenhouse-based."
+    enabled: false
+
+  - name: Weights & Biases — Israel
+    careers_url: https://wandb.ai/site/careers
+    scan_method: websearch
+    scan_query: '"weights & biases" OR "wandb" careers "AI" OR "ML" OR "Solutions Architect" Israel'
+    notes: "Israel office. ML experiment tracking / platform. Strong eng brand."
+    enabled: false
+
+  - name: Granulate (Intel)
+    careers_url: https://granulate.io/careers
+    scan_method: websearch
+    scan_query: '"granulate" careers "Backend" OR "ML" OR "Performance Engineer"'
+    notes: "Tel Aviv. Continuous workload optimization, acquired by Intel (2022)."
+    enabled: false
+
+  - name: HiBob
+    careers_url: https://www.hibob.com/careers
+    scan_method: greenhouse_api
+    api: hibob
+    notes: "Tel Aviv + London. Modern HRIS. Greenhouse-based."
+    enabled: false
+
+  - name: Papaya Global
+    careers_url: https://www.papayaglobal.com/careers
+    scan_method: greenhouse_api
+    api: papayaglobal
+    notes: "Tel Aviv. Global payroll / workforce mgmt unicorn. Greenhouse-based."
+    enabled: false
+
+  - name: Rapyd
+    careers_url: https://www.rapyd.net/careers
+    scan_method: greenhouse_api
+    api: rapyd
+    notes: "Tel Aviv. Fintech / payment infrastructure unicorn. Greenhouse-based."
+    enabled: false
+
+  - name: Melio
+    careers_url: https://www.meliopayments.com/careers
+    scan_method: greenhouse_api
+    api: meliopayments
+    notes: "Tel Aviv + NYC. SMB B2B payments. Greenhouse-based."
+    enabled: false
+
+  - name: Tipalti
+    careers_url: https://tipalti.com/careers
+    scan_method: greenhouse_api
+    api: tipalti
+    notes: "Tel Aviv + Foster City. AP automation. Greenhouse-based."
+    enabled: false
+
+  - name: Sisense
+    careers_url: https://www.sisense.com/careers
+    scan_method: greenhouse_api
+    api: sisense
+    notes: "Tel Aviv + NYC. Embedded analytics / BI. Greenhouse-based."
+    enabled: false
+
+  - name: Redis
+    careers_url: https://redis.io/careers
+    scan_method: greenhouse_api
+    api: redis
+    notes: "Tel Aviv + Mountain View. In-memory DB / vector search. Greenhouse-based."
+    enabled: false
+
+  - name: Aqua Security
+    careers_url: https://www.aquasec.com/careers
+    scan_method: greenhouse_api
+    api: aquasecurity
+    notes: "Ramat Gan. Cloud-native security. Greenhouse-based."
+    enabled: false
+
+  - name: Cybereason
+    careers_url: https://www.cybereason.com/careers
+    scan_method: greenhouse_api
+    api: cybereason
+    notes: "Tel Aviv + Boston. XDR / endpoint security. Greenhouse-based."
+    enabled: false
+
+  - name: Check Point
+    careers_url: https://www.checkpoint.com/about-us/careers
+    scan_method: websearch
+    scan_query: '"check point" OR "checkpoint software" careers "AI Engineer" OR "ML Engineer" OR "Backend" OR "Solutions Architect"'
+    notes: "Tel Aviv. Cybersecurity giant, public (NASDAQ: CHKP). Large R&D org."
+    enabled: false
+
+  - name: Wiz
+    careers_url: https://www.wiz.io/careers
+    scan_method: greenhouse_api
+    api: wiz
+    notes: "Tel Aviv + NYC. Cloud security unicorn (rumored Google acquisition). Greenhouse-based, hyper-growth."
+    enabled: false
+
+  - name: Cato Networks
+    careers_url: https://www.catonetworks.com/careers
+    scan_method: greenhouse_api
+    api: catonetworks
+    notes: "Tel Aviv. SASE / network security unicorn. Greenhouse-based."
+    enabled: false
+
+  - name: Orca Security
+    careers_url: https://orca.security/careers
+    scan_method: greenhouse_api
+    api: orcasecurity
+    notes: "Tel Aviv + Portland. Cloud security platform. Greenhouse-based."
+    enabled: false
+
+  - name: Trax Retail
+    careers_url: https://traxretail.com/careers
+    scan_method: websearch
+    scan_query: '"trax retail" OR "traxretail" careers "AI Engineer" OR "ML Engineer" OR "Computer Vision"'
+    notes: "Tel Aviv + Singapore. Computer vision for retail."
+    enabled: false
+
+  - name: Mobileye (Intel)
+    careers_url: https://www.mobileye.com/careers
+    scan_method: websearch
+    scan_query: '"mobileye" careers "AI Engineer" OR "ML Engineer" OR "Computer Vision" OR "Autonomous"'
+    notes: "Jerusalem. ADAS / autonomous driving, public (NASDAQ: MBLY). Massive CV/ML org."
+    enabled: false
+
+  - name: NICE
+    careers_url: https://www.nice.com/careers
+    scan_method: websearch
+    scan_query: '"nice" OR "nice ltd" careers "AI Engineer" OR "ML Engineer" OR "Conversational AI" OR "Voice"'
+    notes: "Ra'anana. CX / contact center AI, public (NASDAQ: NICE). Large conversational AI org."
+    enabled: false
+
+  - name: Cellebrite
+    careers_url: https://careers.cellebrite.com
+    scan_method: websearch
+    scan_query: '"cellebrite" careers "AI Engineer" OR "ML Engineer" OR "Backend" OR "Mobile"'
+    notes: "Petah Tikva. Digital intelligence / forensics, public (NASDAQ: CLBT)."
+    enabled: false
+
+  - name: Otonomo / Cipia
+    careers_url: https://www.cipia.com/careers
+    scan_method: websearch
+    scan_query: '"cipia" OR "otonomo" careers "AI" OR "ML" OR "Computer Vision" OR "Embedded"'
+    notes: "Herzliya. In-cabin sensing AI."
+    enabled: false
+
+  - name: Verbit Education / 365Scores / Tomato.ai — Israeli AI startups
+    careers_url: https://jobs.geektime.com
+    scan_method: websearch
+    scan_query: 'site:geektime.com OR site:calcalist.co.il "AI" OR "ML" "Founding" OR "Engineer" Tel Aviv OR Herzliya OR Jerusalem'
+    notes: "Use Geektime / Calcalist Tech as a discovery aggregator for early-stage Israeli AI startups."
     enabled: false
